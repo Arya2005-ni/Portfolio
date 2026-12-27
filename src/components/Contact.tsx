@@ -112,7 +112,12 @@ export function Contact() {
       const data = await response.json().catch(() => null);
 
       if (!response.ok || (data && data.ok === false)) {
-        throw new Error(data?.error || 'Request failed');
+        const detail =
+          data?.error ||
+          (response.status === 404
+            ? 'Email API route (/api/contact) is only active on Vercel, not local Vite dev.'
+            : `Server returned status ${response.status}.`);
+        throw new Error(detail);
       }
 
       setFeedback({
@@ -121,12 +126,14 @@ export function Contact() {
           'Thank you! Your message has been sent directly to Arya’s inbox. I will reply soon.',
       });
       setValues({ name: '', email: '', subject: '', message: '' });
-    } catch {
+    } catch (err) {
       const mailtoUrl = buildMailtoUrl();
+      const reason = err instanceof Error ? err.message : '';
       setFeedback({
         type: 'error',
-        message:
-          'Unable to submit via the form endpoint right now. Please send your message directly using the email draft link below.',
+        message: reason
+          ? `Unable to send right now (${reason}). You can also use the email draft link below.`
+          : 'Unable to submit via the form endpoint right now. Please send your message directly using the email draft link below.',
         mailtoUrl,
       });
     } finally {
