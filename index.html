@@ -44,6 +44,17 @@
       rel="stylesheet"
     />
 
+    <!-- Always start at the top on page reload (prevent scroll restoration) -->
+    <script>
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+    </script>
+
     <!-- Preload hero portrait for faster LCP -->
     <link rel="preload" as="image" href="/images/profile.png" />
   </head>
