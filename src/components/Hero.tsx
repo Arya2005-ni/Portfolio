@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowDownRight, Clock, Download, Mail, MapPin } from 'lucide-react';
+import { Clock, Download, Mail, MapPin } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import { FiArrowUpRight } from 'react-icons/fi';
 import { HERO_STATS, PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolio';
@@ -284,7 +284,7 @@ export function Hero() {
               {PERSONAL_INFO.heroDescription}
             </motion.p>
 
-            {/* Action Buttons */}
+            {/* Action Button */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -292,20 +292,11 @@ export function Hero() {
               className="mt-6 flex flex-wrap items-center gap-3.5"
             >
               <motion.a
-                href="#contact"
-                whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#1A1A1A] bg-[#1A1A1A] px-7 text-sm font-semibold text-[#F5F2EB] transition-colors duration-200 hover:bg-[#F5F2EB] hover:text-[#1A1A1A] sm:px-8"
-              >
-                <span>Hire Me</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </motion.a>
-              <motion.a
                 href={PERSONAL_INFO.cvUrl}
                 download={PERSONAL_INFO.cvFileName}
-                whileHover={prefersReduced ? undefined : { y: -2 }}
+                whileHover={prefersReduced ? undefined : { y: -2, scale: 1.02 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#1A1A1A]/30 bg-transparent px-6 text-sm font-semibold text-[#1A1A1A] transition-colors duration-200 hover:border-[#1A1A1A] hover:bg-[#EDE8DE] sm:px-7"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[#1A1A1A] bg-[#1A1A1A] px-7 text-sm font-semibold text-[#F5F2EB] transition-colors duration-200 hover:bg-[#F5F2EB] hover:text-[#1A1A1A] sm:px-8"
               >
                 <Download className="h-4 w-4" />
                 Download CV

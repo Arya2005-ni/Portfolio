@@ -89,7 +89,7 @@ export function Navbar() {
         {/* Left: Custom AN. Monogram */}
         <Logo />
 
-        {/* Center: Desktop Navigation */}
+        {/* Center / Right: Desktop Navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-7 lg:flex xl:gap-8"
@@ -122,26 +122,17 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: CTA & Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            className="hidden items-center justify-center rounded-lg bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-[#F5F2EB] transition-all duration-200 hover:bg-[#1A1A1A]/85 sm:inline-flex"
-          >
-            Hire Me
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1A1A1A]/15 bg-[#F5F2EB] text-[#1A1A1A] transition-colors hover:border-[#1A1A1A] lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        {/* Right: Mobile Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav-drawer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#1A1A1A]/15 bg-[#F5F2EB] text-[#1A1A1A] transition-colors hover:border-[#1A1A1A] lg:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
       {/* Mobile Navigation Drawer */}
@@ -178,13 +169,6 @@ export function Navbar() {
                   </a>
                 );
               })}
-              <a
-                href="#contact"
-                onClick={handleNavClick}
-                className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#1A1A1A] px-5 py-3 text-sm font-semibold text-[#F5F2EB] transition-colors hover:bg-[#1A1A1A]/85"
-              >
-                Hire Me
-              </a>
             </div>
           </motion.nav>
         )}
