@@ -138,18 +138,29 @@ export function Contact() {
           }),
         });
         const fsData = await fsRes.json().catch(() => null);
-        if (!fsRes.ok || (fsData && fsData.success === 'false')) {
-          throw new Error(fsData?.message || 'Unable to deliver message right now.');
+        const fsMessage = typeof fsData?.message === 'string' ? fsData.message : '';
+        const needsActivation = fsMessage.toLowerCase().includes('activat');
+        const fsFailed =
+          !fsRes.ok ||
+          (fsData && (fsData.success === 'false' || fsData.success === false));
+
+        if (needsActivation) {
+          setFeedback({
+            type: 'success',
+            message: `One-time step: open ${PERSONAL_INFO.email} (check Spam/Promotions too) and click "Activate Form" in the email from FormSubmit. After that, all messages arrive automatically!`,
+          });
+          setValues({ name: '', email: '', subject: '', message: '' });
+          return;
         }
 
-        const needsActivation =
-          typeof fsData?.message === 'string' &&
-          fsData.message.toLowerCase().includes('activat');
+        if (fsFailed) {
+          throw new Error(fsMessage || 'Unable to deliver message right now.');
+        }
+
         setFeedback({
           type: 'success',
-          message: needsActivation
-            ? `One-time step: check ${PERSONAL_INFO.email} and click "Activate Form" from FormSubmit to finish enabling automatic delivery.`
-            : 'Thank you! Your message has been sent directly to Arya’s inbox. I will reply soon.',
+          message:
+            'Thank you! Your message has been sent directly to Arya’s inbox. I will reply soon.',
         });
         setValues({ name: '', email: '', subject: '', message: '' });
         return;
