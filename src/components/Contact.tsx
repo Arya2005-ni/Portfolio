@@ -28,7 +28,10 @@ interface FormErrors {
   message?: string;
 }
 
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+const CONTACT_ENDPOINT =
+  (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ||
+  `https://formsubmit.co/ajax/${PERSONAL_INFO.email}`;
+const IS_FORMSUBMIT = CONTACT_ENDPOINT.includes('formsubmit.co');
 
 export function Contact() {
   const [values, setValues] = useState<FormValues>({
@@ -37,6 +40,7 @@ export function Contact() {
     subject: '',
     message: '',
   });
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -80,42 +84,57 @@ export function Contact() {
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
+    // Silently ignore basic spam-bot submissions
+    if (honeypot.trim().length > 0) {
+      setFeedback({
+        type: 'success',
+        message: 'Thank you! Your message has been sent successfully.',
+      });
+      setValues({ name: '', email: '', subject: '', message: '' });
+      return;
+    }
+
     setSubmitting(true);
     try {
-      if (CONTACT_ENDPOINT) {
-        const response = await fetch(CONTACT_ENDPOINT, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
+      const payload = IS_FORMSUBMIT
+        ? {
             name: values.name.trim(),
             email: values.email.trim(),
             subject: values.subject.trim(),
             message: values.message.trim(),
-          }),
-        });
+            _subject: `Portfolio Inquiry: ${values.subject.trim()}`,
+            _replyto: values.email.trim(),
+            _template: 'table',
+            _captcha: 'false',
+          }
+        : {
+            name: values.name.trim(),
+            email: values.email.trim(),
+            subject: values.subject.trim(),
+            message: values.message.trim(),
+          };
 
-        if (!response.ok) {
-          throw new Error('Request failed');
-        }
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
 
-        setFeedback({
-          type: 'success',
-          message: 'Thank you! Your message has been sent successfully.',
-        });
-        setValues({ name: '', email: '', subject: '', message: '' });
-      } else {
-        const mailtoUrl = buildMailtoUrl();
-        window.location.href = mailtoUrl;
-        setFeedback({
-          type: 'fallback',
-          message:
-            'Your email client has been opened with a pre-filled draft. You can also click below or copy my email directly.',
-          mailtoUrl,
-        });
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || (IS_FORMSUBMIT && data && data.success === 'false')) {
+        throw new Error(data?.message || 'Request failed');
       }
+
+      setFeedback({
+        type: 'success',
+        message:
+          'Thank you! Your message has been sent directly to Arya’s inbox. I will reply soon.',
+      });
+      setValues({ name: '', email: '', subject: '', message: '' });
     } catch {
       const mailtoUrl = buildMailtoUrl();
       setFeedback({
@@ -258,6 +277,18 @@ export function Contact() {
             transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="rounded-2xl border border-[#1A1A1A]/12 bg-[#EDE8DE] p-7 sm:p-8 lg:col-span-7"
           >
+            {/* Hidden honeypot field for spam protection */}
+            <input
+              type="text"
+              name="_honey"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+              aria-hidden="true"
+            />
+
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label
@@ -427,9 +458,7 @@ export function Contact() {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <p className="text-[11px] text-[#1A1A1A]/55">
-                {CONTACT_ENDPOINT
-                  ? 'Messages are delivered securely to my inbox.'
-                  : 'No backend configured — opens a ready-to-send email draft.'}
+                Messages are sent automatically to {PERSONAL_INFO.email}.
               </p>
               <button
                 type="submit"

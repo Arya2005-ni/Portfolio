@@ -9,7 +9,7 @@ A minimalist dual-tone (**Warm Cream `#F5F2EB` & Charcoal `#1A1A1A`**) personal 
 - **Sticky Scroll-Synced Navbar:** Active navigation highlighting synced reliably via `requestAnimationFrame`, `AN.` monogram mark, and mobile drawer.
 - **Selected Work (List & Grid):** Filterable projects (`All`, `Web`, `IoT`, `AI`) featuring **Issue-Pilot** (live demo), **LifeFlow Dashboard**, **E-Tongue** (3-image gallery modal), and **Hammer Time**.
 - **Interactive Journey Deck:** Auto-transitioning 3D chapter deck covering **Recursa Technologies LLP**, **B.Tech CSE**, and **WordCamp Kolhapur / WordPress Campus Connect**, with Play/Pause controls and manual navigation.
-- **Recursa Technologies Showcase & Contact Form:** Dedicated venture showcase plus validated contact form with copy-email button, optional `VITE_CONTACT_ENDPOINT` integration, and `mailto:` draft fallback.
+- **Recursa Technologies Showcase & Contact Form:** Dedicated venture showcase plus validated contact form with automatic email delivery via FormSubmit (`aryanigavekar@gmail.com`), honeypot spam protection, copy-email button, optional `VITE_CONTACT_ENDPOINT` override, and `mailto:` draft fallback.
 - **Centrally Editable Data:** Update personal info, links, skills, projects, and timeline entries in `src/data/portfolio.ts`.
 
 ## Tech Stack
