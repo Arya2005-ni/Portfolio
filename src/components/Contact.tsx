@@ -30,6 +30,7 @@ interface FormErrors {
 
 const CONTACT_ENDPOINT =
   (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) || '/api/contact';
+const FORMSUBMIT_FALLBACK_URL = `https://formsubmit.co/ajax/${PERSONAL_INFO.email}`;
 
 export function Contact() {
   const [values, setValues] = useState<FormValues>({
@@ -94,6 +95,11 @@ export function Contact() {
 
     setSubmitting(true);
     try {
+      const cleanName = values.name.trim();
+      const cleanEmail = values.email.trim();
+      const cleanSubject = values.subject.trim();
+      const cleanMessage = values.message.trim();
+
       const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
@@ -101,22 +107,56 @@ export function Contact() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
+          name: cleanName,
+          email: cleanEmail,
+          subject: cleanSubject,
+          message: cleanMessage,
           _honey: honeypot.trim(),
         }),
       });
 
       const data = await response.json().catch(() => null);
 
+      // If /api/contact (Resend) is unavailable or missing RESEND_API_KEY,
+      // automatically fall back to FormSubmit so inquiries still deliver immediately.
+      if (response.status === 404 || response.status === 503) {
+        const fsRes = await fetch(FORMSUBMIT_FALLBACK_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: cleanName,
+            email: cleanEmail,
+            subject: cleanSubject,
+            message: cleanMessage,
+            _subject: `Portfolio Inquiry: ${cleanSubject}`,
+            _replyto: cleanEmail,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+        const fsData = await fsRes.json().catch(() => null);
+        if (!fsRes.ok || (fsData && fsData.success === 'false')) {
+          throw new Error(fsData?.message || 'Unable to deliver message right now.');
+        }
+
+        const needsActivation =
+          typeof fsData?.message === 'string' &&
+          fsData.message.toLowerCase().includes('activat');
+        setFeedback({
+          type: 'success',
+          message: needsActivation
+            ? `One-time step: check ${PERSONAL_INFO.email} and click "Activate Form" from FormSubmit to finish enabling automatic delivery.`
+            : 'Thank you! Your message has been sent directly to Arya’s inbox. I will reply soon.',
+        });
+        setValues({ name: '', email: '', subject: '', message: '' });
+        return;
+      }
+
       if (!response.ok || (data && data.ok === false)) {
-        const detail =
-          data?.error ||
-          (response.status === 404
-            ? 'Email API route (/api/contact) is only active on Vercel, not local Vite dev.'
-            : `Server returned status ${response.status}.`);
+        const detail = data?.error || `Server returned status ${response.status}.`;
         throw new Error(detail);
       }
 
