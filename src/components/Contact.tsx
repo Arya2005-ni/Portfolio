@@ -29,9 +29,7 @@ interface FormErrors {
 }
 
 const CONTACT_ENDPOINT =
-  (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ||
-  `https://formsubmit.co/ajax/${PERSONAL_INFO.email}`;
-const IS_FORMSUBMIT = CONTACT_ENDPOINT.includes('formsubmit.co');
+  (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) || '/api/contact';
 
 export function Contact() {
   const [values, setValues] = useState<FormValues>({
@@ -96,37 +94,25 @@ export function Contact() {
 
     setSubmitting(true);
     try {
-      const payload = IS_FORMSUBMIT
-        ? {
-            name: values.name.trim(),
-            email: values.email.trim(),
-            subject: values.subject.trim(),
-            message: values.message.trim(),
-            _subject: `Portfolio Inquiry: ${values.subject.trim()}`,
-            _replyto: values.email.trim(),
-            _template: 'table',
-            _captcha: 'false',
-          }
-        : {
-            name: values.name.trim(),
-            email: values.email.trim(),
-            subject: values.subject.trim(),
-            message: values.message.trim(),
-          };
-
       const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          subject: values.subject.trim(),
+          message: values.message.trim(),
+          _honey: honeypot.trim(),
+        }),
       });
 
       const data = await response.json().catch(() => null);
 
-      if (!response.ok || (IS_FORMSUBMIT && data && data.success === 'false')) {
-        throw new Error(data?.message || 'Request failed');
+      if (!response.ok || (data && data.ok === false)) {
+        throw new Error(data?.error || 'Request failed');
       }
 
       setFeedback({

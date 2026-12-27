@@ -9,7 +9,7 @@ A minimalist dual-tone (**Warm Cream `#F5F2EB` & Charcoal `#1A1A1A`**) personal 
 - **Sticky Scroll-Synced Navbar:** Active navigation highlighting synced reliably via `requestAnimationFrame`, `AN.` monogram mark, and mobile drawer.
 - **Selected Work (List & Grid):** Filterable projects (`All`, `Web`, `IoT`, `AI`) featuring **Issue-Pilot** (live demo), **LifeFlow Dashboard**, **E-Tongue** (3-image gallery modal), and **Hammer Time**.
 - **Interactive Journey Deck:** Auto-transitioning 3D chapter deck covering **Recursa Technologies LLP**, **B.Tech CSE**, and **WordCamp Kolhapur / WordPress Campus Connect**, with Play/Pause controls and manual navigation.
-- **Recursa Technologies Showcase & Contact Form:** Dedicated venture showcase plus validated contact form with automatic email delivery via FormSubmit (`aryanigavekar@gmail.com`), honeypot spam protection, copy-email button, optional `VITE_CONTACT_ENDPOINT` override, and `mailto:` draft fallback.
+- **Recursa Technologies Showcase & Contact Form:** Dedicated venture showcase plus validated contact form sending emails securely via a **Resend** serverless endpoint (`api/contact.ts`), honeypot spam protection, copy-email button, and `mailto:` draft fallback.
 - **Centrally Editable Data:** Update personal info, links, skills, projects, and timeline entries in `src/data/portfolio.ts`.
 
 ## Tech Stack
@@ -36,10 +36,14 @@ npm run build
 
 ## Deployment
 
-### Vercel
+### Vercel (Recommended — includes `/api/contact` for Resend)
 1. Import this repository in [Vercel](https://vercel.com/new).
 2. Preset: **Vite** · Build command: `npm run build` · Output directory: `dist`.
-3. *(Optional)* Set `VITE_CONTACT_ENDPOINT` (e.g., Formspree URL) for direct form submissions.
+3. Add these environment variables under **Project Settings → Environment Variables**:
+   - `RESEND_API_KEY` — your API key from [resend.com/api-keys](https://resend.com/api-keys)
+   - `CONTACT_TO_EMAIL` — `aryanigavekar@gmail.com` *(optional default)*
+   - `RESEND_FROM_EMAIL` — `Portfolio Contact <onboarding@resend.dev>` *(optional default; update after verifying a custom domain)*
+4. Click **Deploy** (note: `onboarding@resend.dev` can deliver test emails to your own Resend account email address until you verify a custom domain).
 
 ### Netlify
 1. Import this repository in [Netlify](https://app.netlify.com/).
