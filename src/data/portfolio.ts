@@ -322,19 +322,30 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       'Our team explored how computer vision could help race stewards review track limits by comparing a car’s position with the track boundary and flagging frames for review.',
     categories: ['AI'],
-    status: 'Concept',
+    status: 'Prototype',
     team: 'Team Hammer Time',
+    image: '/images/projects/hammer-time-hero.jpg',
+    gallery: [
+      {
+        src: '/images/projects/hammer-time-hero.jpg',
+        caption: 'Hammer Time pilot landing screen — TT Circuit Assen track-limit detection concept',
+      },
+      {
+        src: '/images/projects/hammer-time-dashboard.jpg',
+        caption: 'Race Steward Review Dashboard (static preview) — onboard replay, track map & incident list',
+      },
+    ],
     overview:
-      'Our team explored how computer vision could help race stewards review track limits. We designed a workflow that compares a car’s position with the track boundary and flags frames for a steward to review.',
+      'Our team explored how computer vision could help race stewards review track limits. We designed a workflow that compares a car’s position with the track boundary using a YOLOv8 pipeline concept and flags excursion frames for a steward to review.',
     problemStatement:
       'During high-speed motorsport sessions, manually scanning every lap and camera angle to detect subtle track-limit infringements is time-intensive and prone to fatigue.',
     proposedSolution:
-      'A computer vision review pipeline concept that tracks vehicle boundaries relative to marked track limits and automatically queues flagged video frames for human steward verification.',
-    technologies: ['Python', 'OpenCV'],
+      'A Race Steward Incident Review interface pairing onboard replay, a live circuit track map, and a prioritized incident queue with confidence scores and Confirm/Dismiss actions.',
+    technologies: ['Python', 'OpenCV', 'YOLOv8'],
     keyFeatures: [
       'Track boundary reference mapping across race camera angles',
-      'Frame-level vehicle position comparison against track limits',
-      'Automated flagging queue prioritizing borderline incidents',
+      'Onboard replay viewer synced with circuit track map markers',
+      'Prioritized Incident List with confidence badges and Confirm/Dismiss controls',
       'Human-in-the-loop workflow built for fast steward sign-off',
     ],
     previewType: 'hammer-time',
