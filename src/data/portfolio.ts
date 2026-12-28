@@ -85,7 +85,7 @@ export const PERSONAL_INFO = {
   linkedinUrl: 'https://www.linkedin.com/in/aryanigavakar/',
   cvUrl: '/resume.pdf',
   cvFileName: 'Arya_Sanjay_Nigavekar_CV.pdf',
-  portraitUrl: '/images/profile.png',
+  portraitUrl: '/images/profile.webp',
   rotatingRoles: [
     'Software Developer',
     'Full Stack Developer',
