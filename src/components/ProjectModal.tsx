@@ -127,7 +127,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="overflow-y-auto px-6 py-6 sm:px-7">
               {activeSlide ? (
                 <div className="mb-6">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#1A1A1A]/12 bg-[#EDE8DE]">
+                  <div
+                    style={{ backgroundColor: project.imageBg ?? '#EDE8DE' }}
+                    className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#1A1A1A]/12"
+                  >
                     <img
                       src={activeSlide.src}
                       alt={activeSlide.caption}

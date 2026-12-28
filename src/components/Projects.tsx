@@ -140,29 +140,23 @@ export function Projects() {
                   }}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-[#1A1A1A]/12 bg-[#F5F2EB] transition-all duration-300 hover:-translate-y-1 hover:border-[#1A1A1A] hover:shadow-editorial"
                 >
-                  {/* Preview Thumbnail — uses actual project screenshot when available */}
+                  {/* Preview Thumbnail — full uncropped screenshot with matched canvas backdrop */}
                   <button
                     type="button"
                     data-cursor="VIEW"
                     onClick={() => setSelectedProject(project)}
                     aria-label={`Open details for ${project.title}`}
-                    className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#1A1A1A]/10 bg-[#1A1A1A] text-left focus-visible:outline-none"
+                    style={{ backgroundColor: project.imageBg ?? '#1A1A1A' }}
+                    className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#1A1A1A]/10 text-left focus-visible:outline-none"
                   >
                     {project.image ? (
-                      <>
-                        <img
-                          src={project.image}
-                          alt={`${project.title} preview`}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-top grayscale-[35%] transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
-                        />
-                        {project.gallery && project.gallery.length > 1 && (
-                          <span className="absolute bottom-3 right-3 rounded-full bg-[#1A1A1A]/85 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#F5F2EB] backdrop-blur-sm">
-                            {project.gallery.length} photos
-                          </span>
-                        )}
-                      </>
+                      <img
+                        src={project.image}
+                        alt={`${project.title} preview`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain object-center grayscale-[30%] transition-all duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
+                      />
                     ) : (
                       <div className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]">
                         <ProjectPreview type={project.previewType} />
@@ -186,9 +180,14 @@ export function Projects() {
                             {project.status}
                           </span>
                         </div>
-                        <span className="text-[11px] font-medium text-[#1A1A1A]/55">
-                          {project.categories.join(' · ')}
-                        </span>
+                        <div className="flex items-center gap-2 text-[11px] font-medium text-[#1A1A1A]/55">
+                          <span>{project.categories.join(' · ')}</span>
+                          {project.gallery && project.gallery.length > 1 && (
+                            <span className="rounded-full border border-[#1A1A1A]/15 bg-[#EDE8DE] px-2 py-0.5 font-mono text-[10px] text-[#1A1A1A]/75">
+                              {project.gallery.length} photos
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <h3 className="font-display text-xl font-bold text-[#1A1A1A]">

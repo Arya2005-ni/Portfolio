@@ -36,6 +36,7 @@ export interface ProjectItem {
   status: ProjectStatus;
   team?: string;
   image?: string;
+  imageBg?: string;
   gallery?: ProjectGalleryImage[];
   overview: string;
   problemStatement: string;
@@ -225,6 +226,7 @@ export const PROJECTS: ProjectItem[] = [
     categories: ['Web', 'AI'],
     status: 'Working Application',
     image: '/images/projects/issue-pilot.jpg',
+    imageBg: '#ECEEFF',
     gallery: [
       {
         src: '/images/projects/issue-pilot.jpg',
@@ -256,6 +258,7 @@ export const PROJECTS: ProjectItem[] = [
     categories: ['Web'],
     status: 'Prototype',
     image: '/images/projects/lifeflow-dashboard.jpg',
+    imageBg: '#F8FAFC',
     gallery: [
       {
         src: '/images/projects/lifeflow-dashboard.jpg',
@@ -286,6 +289,7 @@ export const PROJECTS: ProjectItem[] = [
     categories: ['IoT', 'AI'],
     status: 'Prototype',
     image: '/images/projects/e-tongue-demo.jpg',
+    imageBg: '#1A1A1A',
     gallery: [
       {
         src: '/images/projects/e-tongue-demo.jpg',
@@ -325,6 +329,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'Prototype',
     team: 'Team Hammer Time',
     image: '/images/projects/hammer-time-hero.jpg',
+    imageBg: '#050505',
     gallery: [
       {
         src: '/images/projects/hammer-time-hero.jpg',
