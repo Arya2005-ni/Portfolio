@@ -226,17 +226,30 @@ export function Projects() {
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </button>
 
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A1A1A] px-3.5 py-1.5 text-xs font-semibold text-[#F5F2EB] transition-opacity hover:opacity-85"
-                        >
-                          Live Demo
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {project.overviewUrl && (
+                          <a
+                            href={project.overviewUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1A1A1A]/20 bg-[#F5F2EB] px-3 py-1.5 text-xs font-semibold text-[#1A1A1A] transition-colors hover:border-[#1A1A1A] hover:bg-[#EDE8DE]"
+                          >
+                            {project.overviewLabel || 'Overview'}
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A1A1A] px-3.5 py-1.5 text-xs font-semibold text-[#F5F2EB] transition-opacity hover:opacity-85"
+                          >
+                            Live Demo
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </motion.article>
@@ -288,7 +301,18 @@ export function Projects() {
                     </div>
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap items-center gap-3 pl-9 md:pl-0">
+                  <div className="flex shrink-0 flex-wrap items-center gap-2.5 pl-9 md:pl-0">
+                    {project.overviewUrl && (
+                      <a
+                        href={project.overviewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#1A1A1A]/20 bg-[#EDE8DE] px-3.5 py-2 text-xs font-semibold text-[#1A1A1A] transition-colors hover:border-[#1A1A1A]"
+                      >
+                        {project.overviewLabel || 'Overview'}
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}

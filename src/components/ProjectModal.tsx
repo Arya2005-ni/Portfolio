@@ -290,6 +290,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </a>
                 )}
 
+                {project.overviewUrl && (
+                  <a
+                    href={project.overviewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#1A1A1A]/20 bg-[#F5F2EB] px-4 py-2 text-xs font-semibold text-[#1A1A1A] transition-colors hover:border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-[#F5F2EB]"
+                  >
+                    {project.overviewLabel || 'Project Overview'}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}

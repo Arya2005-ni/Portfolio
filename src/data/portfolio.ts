@@ -45,6 +45,8 @@ export interface ProjectItem {
   keyFeatures: string[];
   githubUrl?: string;
   liveUrl?: string;
+  overviewUrl?: string;
+  overviewLabel?: string;
   previewType: 'issue-pilot' | 'lifeflow' | 'e-tongue' | 'hammer-time';
 }
 
@@ -355,6 +357,8 @@ export const PROJECTS: ProjectItem[] = [
       'Human-in-the-loop workflow built for fast steward sign-off',
     ],
     liveUrl: 'https://hammer-time-abx9.vercel.app/',
+    overviewUrl: 'https://track-limit-watchtower.lovable.app',
+    overviewLabel: 'Project Overview',
     previewType: 'hammer-time',
   },
 ];
