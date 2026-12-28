@@ -256,7 +256,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       'Live medical data portal for monitoring blood, plasma, and platelet inventory, appointments, and donor records.',
     categories: ['Web'],
-    status: 'Prototype',
+    status: 'Working Application',
     image: '/images/projects/lifeflow-dashboard.jpg',
     imageBg: '#F8FAFC',
     gallery: [
@@ -278,6 +278,7 @@ export const PROJECTS: ProjectItem[] = [
       'Searchable & filterable Donor Records table across Website, Phone, and Walk-in channels',
       'System status indicator with auto-refresh and demo-data fallback notice',
     ],
+    liveUrl: 'https://blood-bank-dashboard1.onrender.com/',
     previewType: 'lifeflow',
   },
   {
@@ -326,7 +327,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline:
       'Our team explored how computer vision could help race stewards review track limits by comparing a car’s position with the track boundary and flagging frames for review.',
     categories: ['AI'],
-    status: 'Prototype',
+    status: 'Working Application',
     team: 'Team Hammer Time',
     image: '/images/projects/hammer-time-hero.jpg',
     imageBg: '#050505',
@@ -353,6 +354,7 @@ export const PROJECTS: ProjectItem[] = [
       'Prioritized Incident List with confidence badges and Confirm/Dismiss controls',
       'Human-in-the-loop workflow built for fast steward sign-off',
     ],
+    liveUrl: 'https://hammer-time-abx9.vercel.app/',
     previewType: 'hammer-time',
   },
 ];

@@ -4,7 +4,7 @@
 3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
-6 0 obj << /Length 3564 >> stream
+6 0 obj << /Length 3521 >> stream
 0.1 0.1 0.1 RG 1.8 w 54 677 m 558 677 l S
 0.88 0.88 0.88 RG 0.6 w 54 596 m 558 596 l S
 0.88 0.88 0.88 RG 0.6 w 54 532 m 558 532 l S
@@ -91,15 +91,15 @@ BT
 0.15 0.15 0.15 rg
 /F1 9.2 Tf
 1 0 0 1 54 359 Tm
-(- LifeFlow Dashboard \(Web\) - Unified daily workflow and priority dashboard prototype.) Tj
+(- LifeFlow Dashboard \(Web\) - Live: https://blood-bank-dashboard1.onrender.com/) Tj
 0.15 0.15 0.15 rg
 /F1 9.2 Tf
 1 0 0 1 54 343 Tm
-(- E-Tongue \(IoT\) - Multi-sensor microcontroller prototype for sample profiling.) Tj
+(- E-Tongue \(IoT/AI\) - Ayurvedic Dravya & Rasa ML/sensor prototype.) Tj
 0.15 0.15 0.15 rg
 /F1 9.2 Tf
 1 0 0 1 54 327 Tm
-(- Hammer Time \(AI / Computer Vision\) - Track-limit review workflow with Team Hammer Time.) Tj
+(- Hammer Time \(AI/CV\) - Live: https://hammer-time-abx9.vercel.app/) Tj
 0.1 0.1 0.1 rg
 /F2 10.5 Tf
 1 0 0 1 54 294 Tm
@@ -145,5 +145,5 @@ xref
 0000000396 00000 n 
 trailer << /Size 7 /Root 1 0 R >>
 startxref
-4011
+3968
 %%EOF
